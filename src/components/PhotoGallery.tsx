@@ -51,7 +51,7 @@ export default function PhotoGallery() {
   return (
     <section
       id="memories"
-      aria-label="Photo memories"
+      aria-label="Kenangan foto"
       className="relative px-5 py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl">
@@ -88,7 +88,7 @@ export default function PhotoGallery() {
               <button
                 type="button"
                 onClick={() => setOpenIndex(i)}
-                aria-label={`Open memory: ${photo.caption}`}
+                aria-label={`${birthday.ui.openMemory}: ${photo.caption}`}
                 className="no-tap-highlight flex h-full w-full flex-col rounded-[3px] bg-[linear-gradient(170deg,#FFFCFE,#FBF2F7)] p-2 pb-2.5 text-left shadow-[0_22px_45px_-20px_rgba(0,0,0,0.9)] transition-shadow duration-500 group-hover:shadow-[0_34px_60px_-20px_rgba(255,143,190,0.35)] sm:p-3 sm:pb-3.5"
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#221428]">
@@ -127,7 +127,7 @@ export default function PhotoGallery() {
         </ul>
 
         <p className="mt-10 text-center text-[0.66rem] uppercase tracking-[0.3em] text-cream/25">
-          tap a memory to open it
+          {birthday.gallery.hint}
         </p>
       </div>
 
@@ -147,7 +147,7 @@ export default function PhotoGallery() {
             <button
               type="button"
               onClick={close}
-              aria-label="Close photo"
+              aria-label={birthday.ui.closePhoto}
               className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-cream/80 transition hover:bg-white/10 sm:right-8 sm:top-8"
             >
               <X className="h-5 w-5" aria-hidden />
@@ -159,7 +159,7 @@ export default function PhotoGallery() {
                 e.stopPropagation();
                 prev();
               }}
-              aria-label="Previous photo"
+              aria-label={birthday.ui.prevPhoto}
               className="absolute left-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-white/5 text-cream/75 transition hover:bg-white/12 sm:left-6 sm:h-12 sm:w-12"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden />
@@ -170,7 +170,7 @@ export default function PhotoGallery() {
                 e.stopPropagation();
                 next();
               }}
-              aria-label="Next photo"
+              aria-label={birthday.ui.nextPhoto}
               className="absolute right-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-white/5 text-cream/75 transition hover:bg-white/12 sm:right-6 sm:h-12 sm:w-12"
             >
               <ChevronRight className="h-5 w-5" aria-hidden />

@@ -36,7 +36,7 @@ export default function Reasons() {
   return (
     <section
       id="reasons"
-      aria-label="Why you're so special"
+      aria-label={birthday.reasonsSection.title}
       className="relative px-5 py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl">

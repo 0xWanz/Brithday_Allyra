@@ -44,7 +44,13 @@ export const metadata: Metadata = {
   description: birthday.seo.description,
   applicationName: birthday.seo.title,
   authors: [{ name: birthday.nickname }],
-  keywords: ["birthday", birthday.name, "love letter", "little universe"],
+  keywords: [
+    "ulang tahun",
+    "selamat ulang tahun",
+    birthday.name,
+    "surat cinta",
+    "semesta kecil",
+  ],
   openGraph: {
     title: birthday.seo.title,
     description: birthday.seo.description,
@@ -87,7 +93,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`${playfair.variable} ${dmSans.variable} ${sacramento.variable}`}
     >
       <body className="bg-night text-cream antialiased">{children}</body>

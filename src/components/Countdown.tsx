@@ -26,7 +26,7 @@ export default function Countdown() {
   return (
     <section
       id="countdown"
-      aria-label="Birthday countdown"
+      aria-label="Hitung mundur ulang tahun"
       className="relative overflow-hidden px-5 py-24 sm:py-32"
     >
       <div
@@ -122,11 +122,15 @@ export default function Countdown() {
         <Reveal delay={0.2} className="mt-8 sm:mt-10">
           <p className="text-center text-[0.78rem] leading-relaxed text-cream/50 sm:text-[0.85rem]">
             {isToday ? (
-              <>Next celebration · {targetLabel}</>
+              <>{birthday.countdown.nextLabel} · {targetLabel}</>
             ) : (
               <>
                 {targetLabel}
-                {age ? <span className="text-cream/25"> · turning {age}</span> : null}
+                {age ? (
+                  <span className="text-cream/25">
+                    {" "}· {age} {birthday.ui.ageSuffix}
+                  </span>
+                ) : null}
               </>
             )}
           </p>

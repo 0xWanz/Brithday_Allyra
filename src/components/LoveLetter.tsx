@@ -23,7 +23,7 @@ export default function LoveLetter() {
   return (
     <section
       id="letter"
-      aria-label="A letter from my heart"
+      aria-label={birthday.letter.title}
       className="relative overflow-hidden px-5 py-24 sm:py-32"
     >
       <div
@@ -65,7 +65,7 @@ export default function LoveLetter() {
                 <button
                   type="button"
                   onClick={() => setPhase("opening")}
-                  aria-label="Open the love letter"
+                  aria-label={birthday.ui.openLetter}
                   aria-expanded={phase !== "closed"}
                   className="no-tap-highlight group relative block w-full active:scale-[0.99]"
                 >
@@ -265,7 +265,7 @@ export default function LoveLetter() {
                   <div className="relative">
                     <div className="mb-6 flex items-center justify-between">
                       <span className="text-[0.6rem] font-medium uppercase tracking-[0.28em] text-[#7A4358]/85 sm:text-[0.64rem]">
-                        From my heart, to yours
+                        {birthday.ui.letterMeta}
                       </span>
                       <Heart
                         className="h-4 w-4 text-[#D0577F]"
@@ -305,7 +305,7 @@ export default function LoveLetter() {
                         duration: 0.9,
                         delay: 0.3 + birthday.letter.paragraphs.length * 0.22,
                       }}
-                      className="mt-9 flex flex-wrap items-end justify-between gap-x-4 gap-y-5 border-t border-[#E7C9D8] pt-6"
+                      className="mt-9 flex flex-col items-start gap-5 border-t border-[#E7C9D8] pt-6 sm:flex-row sm:items-end sm:justify-between"
                     >
                       <div>
                         <p className="text-[0.62rem] uppercase tracking-[0.24em] text-[#7A4358]/80">
@@ -318,10 +318,10 @@ export default function LoveLetter() {
                       <button
                         type="button"
                         onClick={() => setPhase("closed")}
-                        className="no-tap-highlight flex min-h-[36px] items-center gap-2 rounded-full border border-[#C98FA9] bg-white/60 px-4 py-2 text-[0.6rem] font-medium uppercase tracking-[0.16em] text-[#7A3F58] transition hover:border-[#B4718F] hover:bg-white active:scale-95"
+                        className="no-tap-highlight flex min-h-[38px] items-center justify-center gap-2 rounded-full border border-[#C98FA9] bg-white/60 px-4 py-2 text-[0.6rem] font-medium uppercase tracking-[0.16em] text-[#7A3F58] transition hover:border-[#B4718F] hover:bg-white active:scale-95"
                       >
                         <RotateCcw className="h-3 w-3" aria-hidden />
-                        seal again
+                        {birthday.ui.sealAgain}
                       </button>
                     </motion.div>
                   </div>

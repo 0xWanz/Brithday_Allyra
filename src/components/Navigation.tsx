@@ -6,12 +6,12 @@ import { Menu, X } from "lucide-react";
 import { birthday } from "@/data/birthday";
 
 const LINKS = [
-  { id: "home", label: "Home" },
-  { id: "countdown", label: "Countdown" },
-  { id: "memories", label: "Memories" },
-  { id: "letter", label: "Letter" },
-  { id: "reasons", label: "Reasons" },
-  { id: "final", label: "Surprise" },
+  { id: "home", label: birthday.ui.nav.home },
+  { id: "countdown", label: birthday.ui.nav.countdown },
+  { id: "memories", label: birthday.ui.nav.memories },
+  { id: "letter", label: birthday.ui.nav.letter },
+  { id: "reasons", label: birthday.ui.nav.reasons },
+  { id: "final", label: birthday.ui.nav.final },
 ];
 
 export default function Navigation({ visible }: { visible: boolean }) {
@@ -70,21 +70,21 @@ export default function Navigation({ visible }: { visible: boolean }) {
       <div className="pointer-events-none fixed inset-x-0 top-0 z-[55] flex items-center justify-between px-4 py-4 sm:px-7 sm:py-6">
         <a
           href="#home"
-          aria-label="Back to top"
+          aria-label={birthday.ui.backToTop}
           className="pointer-events-auto flex items-center gap-2 text-cream/50 transition-colors hover:text-cream"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-full border border-rose/25 bg-night/50 text-[0.7rem] font-display text-rose-soft backdrop-blur-md">
             {birthday.name.charAt(0)}
           </span>
           <span className="hidden text-[0.58rem] uppercase tracking-[0.32em] sm:block">
-            a little universe
+            {birthday.ui.brand}
           </span>
         </a>
 
         <button
           type="button"
           onClick={() => setMenuOpen(true)}
-          aria-label="Open navigation menu"
+          aria-label={birthday.ui.openMenu}
           aria-expanded={menuOpen}
           className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-night/45 text-cream/70 backdrop-blur-md transition hover:border-rose/30 hover:text-cream lg:hidden"
         >
@@ -94,7 +94,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
 
       {/* desktop side nav */}
       <nav
-        aria-label="Section navigation"
+        aria-label={birthday.ui.sectionNav}
         className="fixed right-6 top-1/2 z-[55] hidden -translate-y-1/2 lg:block"
       >
         <ul className="flex flex-col items-end gap-4">
@@ -142,7 +142,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="Navigation"
+            aria-label={birthday.ui.sectionNav}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -151,12 +151,12 @@ export default function Navigation({ visible }: { visible: boolean }) {
           >
             <div className="flex items-center justify-between">
               <span className="text-[0.58rem] uppercase tracking-[0.32em] text-cream/40">
-                a little universe
+                {birthday.ui.brand}
               </span>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
-                aria-label="Close navigation menu"
+                aria-label={birthday.ui.closeMenu}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-cream/70"
               >
                 <X className="h-4 w-4" aria-hidden />
@@ -183,7 +183,7 @@ export default function Navigation({ visible }: { visible: boolean }) {
             </nav>
 
             <p className="font-hand text-[1.5rem] text-rose-soft/70">
-              for {birthday.name} ❤
+              untuk {birthday.name} ❤
             </p>
           </motion.div>
         )}

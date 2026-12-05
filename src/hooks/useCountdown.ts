@@ -79,7 +79,7 @@ export function useCountdown(birthdayDate: string, tick = 1000) {
         seconds,
         isToday,
         age,
-        targetLabel: target.toLocaleDateString("en-US", {
+        targetLabel: target.toLocaleDateString("id-ID", {
           month: "long",
           day: "numeric",
           year: "numeric",
@@ -97,10 +97,10 @@ export function useCountdown(birthdayDate: string, tick = 1000) {
     ...safe,
     ready: value !== null,
     numbers: [
-      { label: "Days", value: safe.days },
-      { label: "Hours", value: safe.hours },
-      { label: "Minutes", value: safe.minutes },
-      { label: "Seconds", value: safe.seconds },
+      { label: "Hari", value: safe.days },
+      { label: "Jam", value: safe.hours },
+      { label: "Menit", value: safe.minutes },
+      { label: "Detik", value: safe.seconds },
     ],
   };
 }

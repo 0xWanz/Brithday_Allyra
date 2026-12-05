@@ -153,7 +153,7 @@ export default function FinalSurprise() {
   return (
     <section
       id="final"
-      aria-label="Final surprise"
+      aria-label={birthday.final.title}
       className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 py-24 sm:py-28"
     >
       <div
@@ -188,7 +188,7 @@ export default function FinalSurprise() {
               <motion.button
                 type="button"
                 onClick={reveal}
-                aria-label="Open the final surprise"
+                aria-label={birthday.ui.openFinal}
                 className="no-tap-highlight group relative mt-14 mb-10 flex flex-col items-center sm:mt-16"
                 whileTap={{ scale: 0.94 }}
               >
@@ -288,7 +288,7 @@ export default function FinalSurprise() {
                 className="mt-12 flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-[0.58rem] uppercase tracking-[0.24em] text-cream/60 transition-colors hover:border-rose/30"
               >
                 <RotateCcw className="h-3 w-3" aria-hidden />
-                play again
+                {birthday.ui.playAgain}
               </motion.button>
             </motion.div>
           )}

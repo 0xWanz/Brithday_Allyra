@@ -19,6 +19,7 @@ export default function MusicPlayer({ enabled }: { enabled: boolean }) {
   const [blocked, setBlocked] = useState(false);
   const [progress, setProgress] = useState(0);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [hovered, setHovered] = useState(false);
   const reduced = useReducedMotion();
 
@@ -48,11 +49,22 @@ export default function MusicPlayer({ enabled }: { enabled: boolean }) {
     return () => window.clearTimeout(timer);
   }, [enabled, reduced, tryPlay]);
 
+  // Tuck the player away while the page is moving so it never sits on top of
+  // the content the reader is looking at; it glides back once scrolling stops.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 240);
+    let idle: ReturnType<typeof setTimeout>;
+    const onScroll = () => {
+      setScrolled(window.scrollY > 240);
+      setHidden(true);
+      clearTimeout(idle);
+      idle = setTimeout(() => setHidden(false), 1500);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      clearTimeout(idle);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -97,7 +109,12 @@ export default function MusicPlayer({ enabled }: { enabled: boolean }) {
         <motion.div
           key="music-player"
           initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          animate={{
+            opacity: hidden ? 0 : 1,
+            y: hidden ? 88 : 0,
+            filter: "blur(0px)",
+            pointerEvents: hidden ? "none" : "auto",
+          }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.8, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
           className="fixed right-3 z-40 sm:right-6"
@@ -124,7 +141,7 @@ export default function MusicPlayer({ enabled }: { enabled: boolean }) {
             <button
               type="button"
               onClick={toggle}
-              aria-label={playing ? "Pause background music" : "Play background music"}
+              aria-label={playing ? birthday.ui.pauseMusic : birthday.ui.playMusic}
               aria-pressed={playing}
               className="no-tap-highlight relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-night transition-transform duration-200 active:scale-95 sm:h-9 sm:w-9"
               style={{
@@ -147,7 +164,12 @@ export default function MusicPlayer({ enabled }: { enabled: boolean }) {
               )}
             </button>
 
-            <div className="flex h-5 w-5 shrink-0 items-end justify-center gap-[3px]" aria-hidden>
+            <div
+              className={`h-5 w-5 shrink-0 items-end justify-center gap-[3px] ${
+                scrolled ? "hidden" : "hidden sm:flex"
+              }`}
+              aria-hidden
+            >
               {[0, 1, 2, 3].map((i) => (
                 <span
                   key={i}
@@ -172,7 +194,7 @@ export default function MusicPlayer({ enabled }: { enabled: boolean }) {
             >
               <div className="flex min-w-0 flex-col pr-1.5">
                 <span className="whitespace-nowrap text-[0.55rem] font-medium uppercase tracking-[0.24em] text-cream/40">
-                  {blocked && !playing ? "play our song" : "now playing"}
+                  {blocked && !playing ? birthday.ui.playPrompt : birthday.ui.nowPlaying}
                 </span>
                 <span className="max-w-[8rem] truncate text-[0.74rem] leading-tight text-cream/85">
                   {birthday.music.title}
@@ -183,7 +205,7 @@ export default function MusicPlayer({ enabled }: { enabled: boolean }) {
                 type="button"
                 onClick={toggleMute}
                 tabIndex={expanded ? 0 : -1}
-                aria-label={muted ? "Unmute background music" : "Mute background music"}
+                aria-label={muted ? birthday.ui.unmuteMusic : birthday.ui.muteMusic}
                 aria-pressed={muted}
                 className="no-tap-highlight flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-cream/55 transition-colors hover:bg-white/10 hover:text-cream active:scale-95"
               >

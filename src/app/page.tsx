@@ -42,7 +42,7 @@ export default function Page() {
         href="#home"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-rose focus:px-4 focus:py-2 focus:text-sm focus:text-night"
       >
-        Skip to content
+        {birthday.ui.skipToContent}
       </a>
 
       <AnimatePresence>{showIntro && <Intro onEnter={enter} />}</AnimatePresence>
@@ -73,8 +73,8 @@ export default function Page() {
         <footer className="relative z-10 px-5 pb-28 pt-4 text-center sm:pb-24">
           <div className="mx-auto max-w-md">
             <div className="hairline mx-auto w-16" />
-            <p className="mt-7 font-hand text-[1.6rem] leading-tight text-rose-soft/70">
-              a little universe, made just for {birthday.name}.
+            <p className="font-hand text-[1.6rem] leading-tight text-rose-soft/70">
+              {birthday.ui.footerLine} {birthday.name}.
             </p>
             <p className="mt-3 text-[0.58rem] uppercase tracking-[0.3em] text-cream/35">
               {birthday.final.footer}
@@ -86,7 +86,7 @@ export default function Page() {
               href="#home"
               className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-[0.58rem] uppercase tracking-[0.24em] text-cream/50 transition-colors hover:border-rose/30 hover:text-cream/80"
             >
-              back to the beginning
+              {birthday.ui.footerLink}
             </a>
           </div>
         </footer>

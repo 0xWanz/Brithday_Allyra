@@ -56,7 +56,7 @@ export default function GlowingHeart({
       <motion.svg
         viewBox="0 0 100 100"
         role="img"
-        aria-label="glowing heart"
+        aria-label="hati yang menyala"
         className="relative h-full w-full"
         animate={
           reduced || !pulse ? undefined : { scale: [1, 1.055, 1, 1.035, 1] }

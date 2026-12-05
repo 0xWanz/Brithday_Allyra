@@ -133,9 +133,9 @@ serif = load_font("assets-fonts/playfair-display/playfair-display-v40-latin-700.
 small = load_font("assets-fonts/dm-sans/dm-sans-v17-latin-500.ttf", 24)
 hand = load_font("assets-fonts/Sacramento-Regular.ttf", 42)
 
-d.text((80, 96), "HAPPY  BIRTHDAY", font=small, fill=(255, 184, 213, 225))
+d.text((80, 96), "SELAMAT  ULANG  TAHUN", font=small, fill=(255, 184, 213, 225))
 d.text((74, 138), "Allyra", font=serif, fill=(255, 247, 251, 255))
-d.text((82, 330), "A little universe, made just for you.", font=hand, fill=(255, 184, 213, 235))
+d.text((82, 330), "Sebuah semesta kecil, dibuat khusus untukmu.", font=hand, fill=(255, 184, 213, 235))
 d.rectangle([80, 400, 380, 402], fill=(255, 143, 190, 90))
 
 og.convert("RGB").save("public/og.jpg", quality=92, optimize=True, progressive=True)

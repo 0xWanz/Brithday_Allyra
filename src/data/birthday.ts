@@ -1,195 +1,229 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  💗  ALL THE PERSONAL CONTENT OF THE WEBSITE LIVES HERE.
- *  Edit this file only — no need to touch any component.
+ *  💗  SEMUA ISI PERSONAL WEBSITE ADA DI SINI.
+ *  Cukup edit file ini — tidak perlu menyentuh komponen lain.
  * ─────────────────────────────────────────────────────────────
  */
 
 export type Photo = {
   src: string;
-  /** Short caption shown under the polaroid + inside the lightbox. */
+  /** Caption singkat di bawah polaroid + di dalam lightbox. */
   caption: string;
-  /** Little label, e.g. "August 2024". Optional. */
+  /** Label kecil, misal "Agustus 2024". Opsional. */
   date?: string;
 };
 
 export type Reason = {
   title: string;
   description: string;
-  /** Icon name — see src/components/Reasons.tsx for the available set. */
-  icon:
-    | "smile"
-    | "heart"
-    | "laugh"
-    | "kindness"
-    | "sparkle"
-    | "you";
+  /** Nama icon — lihat src/components/Reasons.tsx untuk daftarnya. */
+  icon: "smile" | "heart" | "laugh" | "kindness" | "sparkle" | "you";
 };
 
 export const birthday = {
-  /* ── Who is this for ─────────────────────────────────────── */
+  /* ── Untuk siapa website ini ─────────────────────────────── */
   name: "Allyra",
   nickname: "Sayang",
 
   /**
    * Format: "YYYY-MM-DD".
-   * Only the month + day are used to compute the next birthday,
-   * so the year can be approximate.
-   * 👉 Change this to her real birthday.
+   * Hanya bulan + tanggal yang dipakai untuk menghitung ulang tahun
+   * berikutnya, jadi tahunnya boleh perkiraan.
+   * 👉 Ganti dengan tanggal lahir sebenarnya.
    */
   birthdayDate: "2004-12-17",
 
-  /* ── SEO / browser tab ───────────────────────────────────── */
+  /* ── SEO / judul tab browser ─────────────────────────────── */
   seo: {
-    title: "A Little Universe for Allyra",
+    title: "Semesta Kecil untuk Allyra",
     description:
-      "A little universe, made just for you. Happy birthday, Sayang. ❤️",
+      "Sebuah semesta kecil, dibuat khusus untukmu. Selamat ulang tahun, Sayang. ❤️",
     url: "https://allyra-birthday.vercel.app",
   },
 
-  /* ── Section 1 · Intro ───────────────────────────────────── */
+  /* ── Bagian 1 · Intro ────────────────────────────────────── */
   intro: {
-    greeting: "Hey, Allyra.",
-    lines: ["I made a little corner of the universe just for you."],
-    cta: "Open Your Surprise",
-    hint: "best experienced with sound on",
+    eyebrow: "Untuk ulang tahunmu",
+    greeting: "Hei, Allyra.",
+    lines: ["Kubuatkan sedikit sudut semesta khusus untukmu."],
+    cta: "Buka Kejutannya",
+    hint: "lebih seru dengan suara menyala",
   },
 
-  /* ── Section 2 · Hero ────────────────────────────────────── */
-  heroTitle: "Happy Birthday",
+  /* ── Bagian 2 · Hero ─────────────────────────────────────── */
+  heroTitle: "Selamat Ulang Tahun",
   heroSubtitle:
-    "Today, the world gets to celebrate the beautiful soul that makes my world brighter.",
-  scrollLabel: "scroll to explore",
+    "Hari ini, dunia ikut merayakan jiwa indah yang membuat duniaku lebih terang.",
+  heroCta: "Mulai",
+  scrollLabel: "geser untuk lanjut",
 
-  /* ── Section 3 · Countdown ───────────────────────────────── */
+  /* ── Bagian 3 · Hitung mundur ────────────────────────────── */
   countdown: {
-    eyebrow: "The countdown",
-    title: "Counting Every Second",
-    subtitle:
-      "Until the universe celebrates you all over again.",
-    todayMessage: "Today is your special day!",
-    labels: { days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds" },
+    eyebrow: "Hitung mundur",
+    title: "Menghitung Setiap Detik",
+    subtitle: "Sampai semesta merayakanmu sekali lagi.",
+    todayMessage: "Hari ini hari spesialmu!",
+    labels: { days: "Hari", hours: "Jam", minutes: "Menit", seconds: "Detik" },
+    nextLabel: "Perayaan berikutnya",
   },
 
-  /* ── Section 4 · Memories ────────────────────────────────── */
+  /* ── Bagian 4 · Kenangan ─────────────────────────────────── */
   gallery: {
-    eyebrow: "Our little memories",
-    title: "Moments I Keep",
+    eyebrow: "Kenangan kecil kita",
+    title: "Momen yang Kujaga",
     subtitle:
-      "A handful of moments I replay in my head more often than I admit.",
+      "Beberapa momen yang lebih sering kuputar di kepalaku daripada yang kuakui.",
+    hint: "ketuk kenangan untuk membukanya",
     photos: [
       {
         src: "/photos/photo-1.jpg",
-        caption: "The first time the world felt softer.",
-        date: "The beginning",
+        caption: "Pertama kali dunia terasa lebih lembut.",
+        date: "Awalnya",
       },
       {
         src: "/photos/photo-2.jpg",
-        caption: "That laugh I'd recognize anywhere.",
-        date: "A random Tuesday",
+        caption: "Tawa yang akan kukenali di mana pun.",
+        date: "Selasa biasa",
       },
       {
         src: "/photos/photo-3.jpg",
-        caption: "Golden hour, and you outshining it.",
-        date: "Summer",
+        caption: "Waktu emas, dan kamu yang lebih bersinar.",
+        date: "Musim panas",
       },
       {
         src: "/photos/photo-4.jpg",
-        caption: "Late talks that never felt late enough.",
-        date: "2 a.m.",
+        caption: "Obrolan malam yang tak pernah terasa cukup.",
+        date: "02.00",
       },
       {
         src: "/photos/photo-5.jpg",
-        caption: "Little adventures, big memories.",
-        date: "Somewhere new",
+        caption: "Petualangan kecil, kenangan besar.",
+        date: "Tempat baru",
       },
       {
         src: "/photos/photo-6.jpg",
-        caption: "My favorite place is next to you.",
-        date: "Always",
+        caption: "Tempat favoritku adalah di sebelahmu.",
+        date: "Selalu",
       },
     ] satisfies Photo[],
   },
 
-  /* ── Section 5 · Love letter ─────────────────────────────── */
+  /* ── Bagian 5 · Surat cinta ──────────────────────────────── */
   letter: {
-    eyebrow: "Sealed with love",
-    title: "A Letter From My Heart",
-    hint: "tap the envelope",
-    /** Each string is one paragraph. Add or remove freely. */
+    eyebrow: "Disegel dengan cinta",
+    title: "Surat dari Hatiku",
+    hint: "ketuk amplopnya",
+    /** Setiap string adalah satu paragraf. Bebas menambah/mengurangi. */
     paragraphs: [
-      "Happy birthday, Sayang.",
-      "I don't know how to describe how lucky I am to have you in my life. Somehow you turned ordinary days into the ones I look forward to the most.",
-      "Every little moment with you becomes a memory I want to keep forever — the quiet ones, the loud ones, the ones where nothing happens at all.",
-      "I hope this new chapter brings you happiness, beautiful opportunities, and endless reasons to smile. You deserve all the beautiful things in this universe.",
-      "Happy birthday, my love. ❤️",
+      "Selamat ulang tahun, Sayang.",
+      "Aku tidak tahu bagaimana menjelaskan betapa beruntungnya aku punya kamu dalam hidupku. Entah bagaimana, kamu mengubah hari-hari biasa menjadi hari yang paling aku tunggu.",
+      "Setiap momen kecil bersamamu menjadi kenangan yang ingin kusimpan selamanya — yang tenang, yang ramai, bahkan yang tidak terjadi apa-apa sama sekali.",
+      "Semoga babak baru ini membawamu kebahagiaan, kesempatan-kesempatan indah, dan alasan untuk tersenyum yang tidak ada habisnya. Kamu layak mendapatkan semua hal indah di semesta ini.",
+      "Selamat ulang tahun, cintaku. ❤️",
     ],
-    closing: "Always yours,",
+    closing: "Selalu untukmu,",
   },
 
-  /* ── Section 6 · Reasons ─────────────────────────────────── */
+  /* ── Bagian 6 · Alasan ───────────────────────────────────── */
   reasonsSection: {
-    eyebrow: "Reasons",
-    title: "Why You're So Special",
-    subtitle: "Six of a very long list.",
+    eyebrow: "Alasan",
+    title: "Kenapa Kamu Istimewa",
+    subtitle: "Enam dari daftar yang sangat panjang.",
   },
   reasons: [
     {
       icon: "smile",
-      title: "Your Smile",
+      title: "Senyummu",
       description:
-        "It has this unfair way of fixing a bad day before I even finish explaining it.",
+        "Senyummu punya cara yang tidak adil untuk memperbaiki hari buruk, bahkan sebelum aku selesai menjelaskannya.",
     },
     {
       icon: "heart",
-      title: "Your Beautiful Heart",
+      title: "Hatimu yang Indah",
       description:
-        "You care so deeply, so quietly, about people who never even notice. I notice.",
+        "Kamu peduli dengan sangat dalam dan sangat diam-diam, pada orang-orang yang bahkan tidak menyadarinya. Aku menyadarinya.",
     },
     {
       icon: "laugh",
-      title: "Your Laugh",
+      title: "Tawamu",
       description:
-        "My favorite sound in the world, and I'd happily spend a lifetime earning it.",
+        "Suara favoritku di dunia ini, dan aku akan dengan senang hati menghabiskan seumur hidup untuk mengusahakannya.",
     },
     {
       icon: "kindness",
-      title: "Your Kindness",
+      title: "Kebaikanmu",
       description:
-        "You make people feel safe just by being in the same room. That's a rare kind of magic.",
+        "Kamu membuat orang merasa aman hanya dengan berada di ruangan yang sama. Itu sihir yang langka.",
     },
     {
       icon: "sparkle",
-      title: "Your Little Things",
+      title: "Hal-Hal Kecilmu",
       description:
-        "The way you get excited over tiny things. The way you remember. The way you are.",
+        "Cara kamu bersemangat soal hal-hal sepele. Cara kamu mengingat. Cara kamu menjadi dirimu.",
     },
     {
       icon: "you",
-      title: "Simply You",
+      title: "Dirimu Saja",
       description:
-        "No reason needed. If I had to list everything, I'd run out of words before I ran out of you.",
+        "Tidak perlu alasan. Kalau harus kusebutkan semuanya, aku akan kehabisan kata sebelum kehabisan kamu.",
     },
   ] satisfies Reason[],
 
-  /* ── Section 7 · Final surprise ──────────────────────────── */
+  /* ── Bagian 7 · Kejutan terakhir ─────────────────────────── */
   final: {
-    eyebrow: "One more thing",
-    title: "One More Little Surprise…",
-    hint: "tap the heart",
-    headline: "In Every Universe, I'd Still Choose You.",
+    eyebrow: "Satu hal lagi",
+    title: "Satu Kejutan Kecil Lagi…",
+    hint: "ketuk hatinya",
+    headline: "Di Semesta Mana Pun, Aku Tetap Memilihmu.",
     lines: [
-      "Happy Birthday, Allyra.",
-      "Here's to more laughter, more adventures, and a lifetime of little moments together.",
+      "Selamat Ulang Tahun, Allyra.",
+      "Untuk lebih banyak tawa, lebih banyak petualangan, dan seumur hidup momen-momen kecil bersama.",
     ],
-    signature: "Forever cheering for you, Sayang.",
-    footer: "Made with a ridiculous amount of love.",
+    signature: "Selalu mendukungmu, Sayang.",
+    footer: "Dibuat dengan cinta yang berlebihan.",
   },
 
-  /* ── Music ───────────────────────────────────────────────── */
+  /* ── Musik ───────────────────────────────────────────────── */
   music: {
     file: "/music/our-song.mp3",
-    title: "Our Song",
-    artist: "for you, always",
+    title: "Lagu Kita",
+    artist: "untukmu, selalu",
+  },
+
+  /* ── Teks antarmuka: label tombol, navigasi, aria-label ──── */
+  ui: {
+    brand: "semesta kecil",
+    nav: {
+      home: "Beranda",
+      countdown: "Hitung Mundur",
+      memories: "Kenangan",
+      letter: "Surat",
+      reasons: "Alasan",
+      final: "Kejutan",
+    },
+    skipToContent: "Langsung ke konten",
+    backToTop: "Kembali ke atas",
+    openMenu: "Buka menu navigasi",
+    closeMenu: "Tutup menu navigasi",
+    sectionNav: "Navigasi bagian",
+    heroHeart: "hati yang menyala",
+    playMusic: "Putar musik latar",
+    pauseMusic: "Jeda musik latar",
+    muteMusic: "Bisukan musik latar",
+    unmuteMusic: "Nyalakan suara musik latar",
+    nowPlaying: "Sedang diputar",
+    playPrompt: "Putar lagu kita",
+    openMemory: "Buka kenangan",
+    closePhoto: "Tutup foto",
+    prevPhoto: "Foto sebelumnya",
+    nextPhoto: "Foto berikutnya",
+    openLetter: "Buka surat cinta",
+    sealAgain: "tutup lagi",
+    letterMeta: "DARI HATIKU, UNTUKMU",
+    openFinal: "Buka kejutan terakhir",
+    playAgain: "ulangi",
+    footerLine: "semesta kecil, dibuat untuk",
+    footerLink: "kembali ke awal",
+    ageSuffix: "tahun",
   },
 } as const;

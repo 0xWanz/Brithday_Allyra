@@ -12,7 +12,7 @@ function formatDateLabel(iso: string) {
   const d = new Date(`${iso}T00:00:00`);
   if (Number.isNaN(d.getTime())) return "";
   return d
-    .toLocaleDateString("en-US", { month: "long", day: "numeric" })
+    .toLocaleDateString("id-ID", { month: "long", day: "numeric" })
     .toUpperCase();
 }
 
@@ -52,7 +52,7 @@ export default function BirthdayHero() {
     <section
       ref={sectionRef}
       id="home"
-      aria-label="Happy birthday hero"
+      aria-label="Ucapan selamat ulang tahun"
       className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 pb-24 pt-28 sm:pb-28 sm:pt-32"
     >
       {/* ambient light */}
@@ -130,7 +130,7 @@ export default function BirthdayHero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose opacity-70" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-rose" />
             </span>
-            Begin
+            {birthday.heroCta}
           </a>
         </motion.div>
       </motion.div>

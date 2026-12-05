@@ -36,7 +36,7 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
   return (
     <motion.section
       className="fixed inset-0 z-[80] flex items-center justify-center overflow-hidden px-5"
-      aria-label="Birthday surprise intro"
+      aria-label="Pembuka kejutan ulang tahun"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeInOut" } }}
     >
@@ -93,7 +93,7 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
           className="eyebrow mb-5 flex items-center gap-2.5 text-rose-soft/80 sm:mb-6"
         >
           <span className="inline-block h-1 w-1 rounded-full bg-rose" />
-          For your birthday
+          {birthday.intro.eyebrow}
           <span className="inline-block h-1 w-1 rounded-full bg-rose" />
         </motion.p>
 
@@ -101,7 +101,7 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
           variants={item}
           className="font-display text-[clamp(2.6rem,10vw,5.2rem)] font-medium leading-[1.04] tracking-[-0.03em]"
         >
-          <span className="text-cream/55">Hey, </span>
+          <span className="text-cream/55">Hei, </span>
           <span className="text-gradient-rose">{birthday.name}</span>
           <span className="text-rose">.</span>
         </motion.h1>
@@ -116,7 +116,7 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
           <button
             type="button"
             onClick={handleEnter}
-            aria-label={`${birthday.intro.cta} — start the surprise`}
+            aria-label={`${birthday.intro.cta} — mulai kejutannya`}
             className="group no-tap-highlight relative mx-auto flex min-h-[56px] w-full max-w-[18rem] items-center justify-center gap-2.5 overflow-hidden rounded-full px-7 py-4 text-[0.95rem] font-medium tracking-[0.01em] text-[#2A0E1B] transition-transform duration-300 active:scale-[0.97] sm:w-auto sm:max-w-none sm:text-[0.95rem]"
             style={{
               background:

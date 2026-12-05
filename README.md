@@ -104,18 +104,20 @@ Catatan: file musik bawaan adalah track ambient original yang di-generate lokal 
 
 ```ts
 letter: {
-  title: "A Letter From My Heart",
-  hint: "tap the envelope",
+  title: "Surat dari Hatiku",
+  hint: "ketuk amplopnya",
   paragraphs: [
-    "Happy birthday, Sayang.",
+    "Selamat ulang tahun, Sayang.",
     "Paragraf kedua...",
     "Paragraf ketiga...",
   ],
-  closing: "Always yours,",
+  closing: "Selalu untukmu,",
 }
 ```
 
 Paragraf pertama otomatis tampil sebagai sapaan italic besar, paragraf terakhir sebagai penutup berwarna rose. Tanda tangan memakai `nickname`.
+
+Label antarmuka (tombol, navigasi, aria-label) ada di blok `ui` pada file yang sama — misalnya `ui.playMusic`, `ui.nav.letter`, `ui.sealAgain`.
 
 ---
 
