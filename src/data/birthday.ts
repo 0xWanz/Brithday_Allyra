@@ -37,7 +37,7 @@ export const birthday = {
    * so the year can be approximate.
    * 👉 Change this to her real birthday.
    */
-  birthdayDate: "2004-12-14",
+  birthdayDate: "2004-12-17",
 
   /* ── SEO / browser tab ───────────────────────────────────── */
   seo: {
