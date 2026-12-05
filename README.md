@@ -49,7 +49,7 @@ src/data/birthday.ts
 Contoh mengubah tanggal:
 
 ```ts
-birthdayDate: "2004-12-14", // ganti ke tanggal asli Allyra
+birthdayDate: "2002-12-17", // ganti ke tanggal asli Allyra
 ```
 
 > ⚠️ `seo.url` masih placeholder (`https://allyra-birthday.vercel.app`).

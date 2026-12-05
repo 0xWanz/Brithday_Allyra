@@ -31,7 +31,7 @@ export const birthday = {
    * berikutnya, jadi tahunnya boleh perkiraan.
    * 👉 Ganti dengan tanggal lahir sebenarnya.
    */
-  birthdayDate: "2004-12-17",
+  birthdayDate: "2002-12-17",
 
   /* ── SEO / judul tab browser ─────────────────────────────── */
   seo: {
