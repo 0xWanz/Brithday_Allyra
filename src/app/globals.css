@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --night: #160d1c;
+  --night-soft: #201025;
+  --night-deep: #0e0713;
+  --pink: #ff8fbe;
+  --pink-soft: #ffb8d5;
+  --purple: #a34dce;
+  --cream: #fff7fb;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    @apply border-white/5;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--night);
+    color: var(--cream);
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Lock scrolling while the intro is on screen / lightbox open */
+  body.is-locked {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: rgba(255, 143, 190, 0.32);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pink-soft);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0e0713;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ff8fbe55, #a34dce55);
+    border-radius: 999px;
+    border: 2px solid #0e0713;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ff8fbe99, #a34dce99);
+  }
+}
+
+@layer components {
+  .glass {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 247, 251, 0.075),
+      rgba(255, 247, 251, 0.022)
+    );
+    border: 1px solid rgba(255, 247, 251, 0.1);
+    backdrop-filter: blur(18px) saturate(130%);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+  }
+
+  .glass-strong {
+    background: linear-gradient(
+      160deg,
+      rgba(40, 20, 46, 0.86),
+      rgba(22, 13, 28, 0.92)
+    );
+    border: 1px solid rgba(255, 184, 213, 0.14);
+    backdrop-filter: blur(26px) saturate(140%);
+    -webkit-backdrop-filter: blur(26px) saturate(140%);
+  }
+
+  .text-gradient-rose {
+    background: linear-gradient(
+      100deg,
+      #fff7fb 0%,
+      #ffd9ea 26%,
+      #ff8fbe 52%,
+      #c77ce8 76%,
+      #fff7fb 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 14s linear infinite;
+  }
+
+  .hairline {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 184, 213, 0.45),
+      transparent
+    );
+    height: 1px;
+  }
+
+  .eyebrow {
+    @apply text-[0.72rem] sm:text-[0.78rem] font-medium uppercase tracking-[0.34em] text-rose-soft/85;
+  }
+
+  .glow-ring {
+    box-shadow:
+      0 0 0 1px rgba(255, 184, 213, 0.16),
+      0 24px 70px -24px rgba(255, 143, 190, 0.5);
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .no-tap-highlight {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes eq {
+  0% {
+    transform: scaleY(0.28);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(3%, -4%, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-3%, 3%, 0) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Hide the native cursor only on precise pointers where the glow follows */
+@media (hover: hover) and (pointer: fine) {
+  .cursor-none-desktop,
+  .cursor-none-desktop * {
+    cursor: none;
+  }
+}

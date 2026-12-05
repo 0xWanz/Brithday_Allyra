@@ -1,0 +1,33 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+.vercel
+*.tsbuildinfo
+
+# local env
+.env*
+!.env.example
+
+# asset tooling
+.venv-assets
+assets-fonts/*.zip
+scripts/__pycache__
+
+# local artifacts
+.shots/
+assets-fonts/
+server.log
+dev.log
