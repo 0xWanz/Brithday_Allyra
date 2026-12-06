@@ -24,12 +24,12 @@ export default function IntroCountdown() {
 
   return (
     <div className="w-full">
-      <div className="mb-3 flex items-center justify-center gap-3 sm:mb-4">
-        <span className="hairline w-8" />
-        <span className="text-[0.6rem] font-medium uppercase tracking-[0.3em] text-rose-soft/70 sm:text-[0.66rem]">
+      <div className="mb-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 sm:mb-4 sm:gap-x-3">
+        <span className="hairline hidden w-8 sm:block" />
+        <span className="text-center text-[0.55rem] font-medium uppercase leading-relaxed tracking-[0.18em] text-rose-soft/75 sm:text-[0.64rem] sm:tracking-[0.26em]">
           {birthday.countdown.eyebrow}
         </span>
-        <span className="hairline w-8" />
+        <span className="hairline hidden w-8 sm:block" />
       </div>
 
       {ready && isToday ? (

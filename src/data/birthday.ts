@@ -59,7 +59,7 @@ export const birthday = {
 
   /* ── Bagian 3 · Hitung mundur ────────────────────────────── */
   countdown: {
-    eyebrow: "Hitung mundur",
+    eyebrow: "Hitung mundur menuju ulang tahunmu",
     title: "Menghitung Setiap Detik",
     subtitle: "Sampai semesta merayakanmu sekali lagi.",
     todayMessage: "Hari ini hari spesialmu!",
