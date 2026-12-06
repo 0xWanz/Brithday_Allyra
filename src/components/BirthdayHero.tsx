@@ -123,7 +123,7 @@ export default function BirthdayHero() {
           className="mt-9 sm:mt-11"
         >
           <a
-            href="#countdown"
+            href="#memories"
             className="no-tap-highlight group inline-flex min-h-[50px] items-center gap-2.5 rounded-full border border-rose/40 bg-rose/[0.10] px-7 py-3.5 text-[0.76rem] font-medium uppercase tracking-[0.24em] text-cream transition-all duration-300 hover:border-rose/65 hover:bg-rose/[0.18] active:scale-[0.98]"
           >
             <span className="relative flex h-1.5 w-1.5">
@@ -160,7 +160,7 @@ export default function BirthdayHero() {
 
       {/* scroll cue */}
       <motion.a
-        href="#countdown"
+        href="#memories"
         aria-label={birthday.scrollLabel}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

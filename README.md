@@ -38,7 +38,7 @@ src/data/birthday.ts
 | Tanggal ulang tahun | `birthdayDate` (`"YYYY-MM-DD"`, bulan & tanggal yang dipakai) |
 | Teks intro | `intro.*` |
 | Judul & subjudul hero | `heroTitle`, `heroSubtitle` |
-| Countdown | `countdown.*` |
+| Hitung mundur (di halaman pembuka) | `countdown.*` |
 | Galeri + caption | `gallery.photos[]` |
 | Surat cinta | `letter.paragraphs[]`, `letter.closing` |
 | Alasan sayang | `reasons[]` |
@@ -164,7 +164,7 @@ allyra-birthday/
 │   ├── components/
 │   │   ├── Intro.tsx
 │   │   ├── BirthdayHero.tsx
-│   │   ├── Countdown.tsx
+│   │   ├── IntroCountdown.tsx
 │   │   ├── PhotoGallery.tsx
 │   │   ├── LoveLetter.tsx
 │   │   ├── Reasons.tsx
@@ -222,10 +222,9 @@ vercel --prod # production
 ## 9. Fitur & catatan teknis
 
 **Section**
-1. Intro fullscreen dengan transisi sinematik (bloom + fade).
+1. Halaman pembuka: sapaan + hitung mundur live ke ulang tahun berikutnya (otomatis tahun depan, pesan "Hari ini hari spesialmu!" saat harinya tiba) + tombol untuk lanjut.
 2. Hero: nama besar, heart 3D, parallax GSAP ScrollTrigger, scroll cue.
-3. Countdown live ke ulang tahun berikutnya (otomatis tahun depan), pesan "Today is your special day!" saat harinya tiba.
-4. Galeri polaroid 6 foto + lightbox (keyboard ←/→, Esc, swipe di mobile).
+3. Galeri polaroid 6 foto + lightbox (keyboard ←/→, Esc, swipe di mobile).
 5. Surat cinta interaktif: amplop 3D, segel lilin, buka/tutup, reveal berurutan.
 6. "Why You're So Special": 6 kartu dengan spotlight mengikuti kursor.
 7. Final surprise: heart diklik → ledakan confetti (canvas, tanpa dependency) + pesan penutup + tanda tangan.

@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Music2 } from "lucide-react";
 import { birthday } from "@/data/birthday";
 import GlowingHeart from "./GlowingHeart";
+import IntroCountdown from "./IntroCountdown";
 
 const container = {
   hidden: {},
@@ -35,7 +36,7 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
 
   return (
     <motion.section
-      className="fixed inset-0 z-[80] flex items-center justify-center overflow-hidden px-5"
+      className="fixed inset-0 z-[80] overflow-y-auto overflow-x-hidden px-5"
       aria-label="Pembuka kejutan ulang tahun"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeInOut" } }}
@@ -43,13 +44,13 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
       {/* backdrop */}
       <motion.div
         aria-hidden
-        className="absolute inset-0 bg-[#0B0610]"
+        className="fixed inset-0 bg-[#0B0610]"
         animate={leaving ? { opacity: 0 } : { opacity: 1 }}
         transition={{ duration: 1.1 }}
       />
       <div
         aria-hidden
-        className="absolute inset-0 opacity-90"
+        className="fixed inset-0 opacity-90"
         style={{
           background:
             "radial-gradient(120% 90% at 50% 118%, rgba(163,77,206,0.42) 0%, transparent 58%), radial-gradient(90% 70% at 15% 6%, rgba(255,143,190,0.2) 0%, transparent 60%), radial-gradient(80% 80% at 88% 22%, rgba(255,184,213,0.14) 0%, transparent 62%)",
@@ -57,7 +58,7 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
       />
       <div
         aria-hidden
-        className="absolute left-1/2 top-1/2 h-[130vmin] w-[130vmin] -translate-x-1/2 -translate-y-1/2 opacity-[0.16]"
+        className="fixed left-1/2 top-1/2 h-[130vmin] w-[130vmin] -translate-x-1/2 -translate-y-1/2 opacity-[0.16]"
         style={{
           background:
             "conic-gradient(from 90deg, transparent 0deg, rgba(255,143,190,0.35) 60deg, transparent 120deg, rgba(163,77,206,0.35) 220deg, transparent 300deg)",
@@ -68,7 +69,7 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
       {/* bloom flash on enter */}
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[42vmin] w-[42vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        className="pointer-events-none fixed left-1/2 top-1/2 h-[42vmin] w-[42vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
             "radial-gradient(circle, rgba(255,247,251,0.95) 0%, rgba(255,143,190,0.65) 35%, rgba(163,77,206,0.25) 62%, transparent 74%)",
@@ -79,18 +80,18 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
       />
 
       <motion.div
-        className="relative z-10 flex w-full max-w-[38rem] flex-col items-center text-center"
+        className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[38rem] flex-col items-center justify-center py-12 text-center sm:py-16"
         variants={container}
         initial="hidden"
         animate={leaving ? "hidden" : "show"}
       >
-        <motion.div variants={item} className="mb-7 sm:mb-9">
-          <GlowingHeart className="h-12 w-12 sm:h-14 sm:w-14" />
+        <motion.div variants={item} className="mb-6 sm:mb-8">
+          <GlowingHeart className="h-11 w-11 sm:h-14 sm:w-14" />
         </motion.div>
 
         <motion.p
           variants={item}
-          className="eyebrow mb-5 flex items-center gap-2.5 text-rose-soft/80 sm:mb-6"
+          className="eyebrow mb-4 flex items-center gap-2.5 text-rose-soft/80 sm:mb-5"
         >
           <span className="inline-block h-1 w-1 rounded-full bg-rose" />
           {birthday.intro.eyebrow}
@@ -99,25 +100,29 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
 
         <motion.h1
           variants={item}
-          className="font-display text-[clamp(2.6rem,10vw,5.2rem)] font-medium leading-[1.04] tracking-[-0.03em]"
+          className="font-display text-[clamp(2.4rem,9.4vw,4.8rem)] font-medium leading-[1.04] tracking-[-0.03em]"
         >
           <span className="text-cream/55">Hei, </span>
           <span className="text-gradient-rose">{birthday.name}</span>
           <span className="text-rose">.</span>
         </motion.h1>
 
-        <motion.div variants={item} className="mt-6 sm:mt-7">
-          <p className="mx-auto max-w-[24rem] font-display text-[clamp(1.05rem,3.9vw,1.5rem)] font-normal italic leading-relaxed text-cream/70 text-balance">
+        <motion.div variants={item} className="mt-5 sm:mt-6">
+          <p className="mx-auto max-w-[24rem] font-display text-[clamp(1rem,3.7vw,1.4rem)] font-normal italic leading-relaxed text-cream/70 text-balance">
             {birthday.intro.lines[0]}
           </p>
         </motion.div>
 
-        <motion.div variants={item} className="mt-10 w-full sm:mt-12">
+        <motion.div variants={item} className="mt-8 w-full sm:mt-9">
+          <IntroCountdown />
+        </motion.div>
+
+        <motion.div variants={item} className="mt-8 w-full sm:mt-9">
           <button
             type="button"
             onClick={handleEnter}
             aria-label={`${birthday.intro.cta} — mulai kejutannya`}
-            className="group no-tap-highlight relative mx-auto flex min-h-[56px] w-full max-w-[18rem] items-center justify-center gap-2.5 overflow-hidden rounded-full px-7 py-4 text-[0.95rem] font-medium tracking-[0.01em] text-[#2A0E1B] transition-transform duration-300 active:scale-[0.97] sm:w-auto sm:max-w-none sm:text-[0.95rem]"
+            className="group no-tap-highlight relative mx-auto flex min-h-[56px] w-full max-w-[18rem] items-center justify-center gap-2.5 overflow-hidden rounded-full px-7 py-4 text-[0.95rem] font-medium tracking-[0.01em] text-[#2A0E1B] transition-transform duration-300 active:scale-[0.97] sm:w-auto sm:max-w-none"
             style={{
               background:
                 "linear-gradient(100deg, #FFD9EA 0%, #FF9DC7 45%, #D79BE8 100%)",
@@ -137,7 +142,7 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
             />
           </button>
 
-          <p className="mt-6 flex items-center justify-center gap-2 text-[0.68rem] uppercase tracking-[0.24em] text-cream/55">
+          <p className="mt-5 flex items-center justify-center gap-2 text-[0.66rem] uppercase tracking-[0.22em] text-cream/55">
             <Music2 className="h-3.5 w-3.5" aria-hidden />
             {birthday.intro.hint}
           </p>
@@ -145,7 +150,7 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
       </motion.div>
 
       {/* corner marks */}
-      <div aria-hidden className="pointer-events-none absolute inset-4 sm:inset-7">
+      <div aria-hidden className="pointer-events-none fixed inset-4 sm:inset-7">
         {[
           "left-0 top-0 border-l border-t",
           "right-0 top-0 border-r border-t",

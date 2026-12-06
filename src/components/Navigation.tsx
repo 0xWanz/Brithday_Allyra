@@ -7,7 +7,6 @@ import { birthday } from "@/data/birthday";
 
 const LINKS = [
   { id: "home", label: birthday.ui.nav.home },
-  { id: "countdown", label: birthday.ui.nav.countdown },
   { id: "memories", label: birthday.ui.nav.memories },
   { id: "letter", label: birthday.ui.nav.letter },
   { id: "reasons", label: birthday.ui.nav.reasons },

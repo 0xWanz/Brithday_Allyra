@@ -10,7 +10,6 @@ import ParticleBackground from "@/components/ParticleBackground";
 import AmbientBackground from "@/components/AmbientBackground";
 import CursorGlow from "@/components/CursorGlow";
 import BirthdayHero from "@/components/BirthdayHero";
-import Countdown from "@/components/Countdown";
 import PhotoGallery from "@/components/PhotoGallery";
 import LoveLetter from "@/components/LoveLetter";
 import Reasons from "@/components/Reasons";
@@ -60,7 +59,6 @@ export default function Page() {
         inert={!entered}
       >
         <BirthdayHero />
-        <Countdown />
         <PhotoGallery />
 
         {/* divider */}
