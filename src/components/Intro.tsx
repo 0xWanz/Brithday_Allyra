@@ -80,12 +80,12 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
       />
 
       <motion.div
-        className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[38rem] flex-col items-center justify-center py-12 text-center sm:py-16"
+        className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[38rem] flex-col items-center justify-center py-8 text-center sm:py-16"
         variants={container}
         initial="hidden"
         animate={leaving ? "hidden" : "show"}
       >
-        <motion.div variants={item} className="mb-6 sm:mb-8">
+        <motion.div variants={item} className="mb-5 sm:mb-8">
           <GlowingHeart className="h-11 w-11 sm:h-14 sm:w-14" />
         </motion.div>
 
@@ -107,17 +107,26 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
           <span className="text-rose">.</span>
         </motion.h1>
 
-        <motion.div variants={item} className="mt-5 sm:mt-6">
-          <p className="mx-auto max-w-[24rem] font-display text-[clamp(1rem,3.7vw,1.4rem)] font-normal italic leading-relaxed text-cream/70 text-balance">
-            {birthday.intro.lines[0]}
-          </p>
+        <motion.div variants={item} className="mt-4 space-y-2.5 sm:mt-6 sm:space-y-3.5">
+          {birthday.intro.lines.map((line, i) => (
+            <p
+              key={line}
+              className={
+                i === 0
+                  ? "mx-auto max-w-[27rem] font-display text-[clamp(0.95rem,3.5vw,1.3rem)] font-normal leading-[1.72] text-cream/78 text-pretty"
+                  : "mx-auto max-w-[24rem] font-display text-[clamp(0.88rem,3.1vw,1.1rem)] font-normal italic leading-[1.65] text-cream/60 text-pretty"
+              }
+            >
+              {line}
+            </p>
+          ))}
         </motion.div>
 
-        <motion.div variants={item} className="mt-8 w-full sm:mt-9">
+        <motion.div variants={item} className="mt-6 w-full sm:mt-9">
           <IntroCountdown />
         </motion.div>
 
-        <motion.div variants={item} className="mt-8 w-full sm:mt-9">
+        <motion.div variants={item} className="mt-6 w-full sm:mt-9">
           <button
             type="button"
             onClick={handleEnter}
