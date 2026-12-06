@@ -46,7 +46,6 @@ export const birthday = {
     eyebrow: "Sebuah Kejutan Kecil ♡",
     greeting: "Untuk {name} Ku Tersayang.",
     lines: [
-      "Aku menyiapkan sedikit kejutan, khusus untuk seseorang yang begitu istimewa bagiku.",
       "Semoga setiap hal kecil di dalamnya bisa membuatmu tersenyum.",
       "Dengan sepenuh hati, untukmu. ♡",
     ],

@@ -123,14 +123,14 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
           <span className="text-cream/70">{greetingAfter}</span>
         </motion.h1>
 
-        <motion.div variants={item} className="mt-4 space-y-2 sm:mt-6 sm:space-y-3">
+        <motion.div variants={item} className="mt-4 space-y-2.5 sm:mt-6 sm:space-y-3">
           {birthday.intro.lines.map((line, i) => (
             <p
               key={line}
               className={
                 i === birthday.intro.lines.length - 1
-                  ? "mx-auto max-w-[24rem] font-display text-[clamp(0.9rem,3.2vw,1.12rem)] font-normal italic leading-[1.65] text-cream/65 text-pretty"
-                  : "mx-auto max-w-[26rem] font-display text-[clamp(0.9rem,3.3vw,1.16rem)] font-normal leading-[1.7] text-cream/78 text-pretty"
+                  ? "mx-auto max-w-[24rem] font-display text-[clamp(0.92rem,3.3vw,1.1rem)] font-normal italic leading-[1.6] text-cream/62 text-pretty"
+                  : "mx-auto max-w-[26rem] font-display text-[clamp(0.98rem,3.7vw,1.24rem)] font-normal leading-[1.65] text-cream/82 text-pretty"
               }
             >
               <HeartText text={line} />
