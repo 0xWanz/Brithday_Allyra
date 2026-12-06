@@ -24,9 +24,27 @@ const item = {
   },
 };
 
+/** Renders a string, painting any ♡ glyph in the brand pink. */
+function HeartText({ text }: { text: string }) {
+  const parts = text.split("♡");
+  if (parts.length === 1) return <>{text}</>;
+  return (
+    <>
+      {parts.map((part, i) => (
+        <span key={i}>
+          {part}
+          {i < parts.length - 1 && <span className="not-italic text-rose">♡</span>}
+        </span>
+      ))}
+    </>
+  );
+}
+
 export default function Intro({ onEnter }: { onEnter: () => void }) {
   const [leaving, setLeaving] = useState(false);
   const reduced = useReducedMotion();
+  // "Untuk {name} Ku Tersayang." -> name gets the gradient treatment
+  const [greetingBefore, greetingAfter] = birthday.intro.greeting.split("{name}");
 
   const handleEnter = () => {
     if (leaving) return;
@@ -80,44 +98,42 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
       />
 
       <motion.div
-        className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[38rem] flex-col items-center justify-center py-8 text-center sm:py-16"
+        className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[38rem] flex-col items-center justify-center py-6 text-center max-[400px]:py-3 sm:py-16"
         variants={container}
         initial="hidden"
         animate={leaving ? "hidden" : "show"}
       >
-        <motion.div variants={item} className="mb-5 sm:mb-8">
+        <motion.div variants={item} className="mb-4 sm:mb-8">
           <GlowingHeart className="h-11 w-11 sm:h-14 sm:w-14" />
         </motion.div>
 
         <motion.p
           variants={item}
-          className="eyebrow mb-4 flex items-center gap-2.5 text-rose-soft/80 sm:mb-5"
+          className="mb-4 text-[0.6rem] font-medium uppercase tracking-[0.24em] text-rose-soft/85 sm:mb-5 sm:text-[0.68rem] sm:tracking-[0.3em]"
         >
-          <span className="inline-block h-1 w-1 rounded-full bg-rose" />
-          {birthday.intro.eyebrow}
-          <span className="inline-block h-1 w-1 rounded-full bg-rose" />
+          <HeartText text={birthday.intro.eyebrow} />
         </motion.p>
 
         <motion.h1
           variants={item}
-          className="font-display text-[clamp(2.4rem,9.4vw,4.8rem)] font-medium leading-[1.04] tracking-[-0.03em]"
+          className="mx-auto max-w-[24rem] font-display text-[clamp(1.65rem,6.6vw,3.2rem)] font-medium leading-[1.12] tracking-[-0.02em] text-balance sm:max-w-[30rem]"
         >
-          <span className="text-cream/55">Hei, </span>
+          <span className="text-cream/70">{greetingBefore}</span>
           <span className="text-gradient-rose">{birthday.name}</span>
-          <span className="text-rose">.</span>
+          <span className="text-cream/70">{greetingAfter}</span>
         </motion.h1>
 
-        <motion.div variants={item} className="mt-4 space-y-2.5 sm:mt-6 sm:space-y-3.5">
+        <motion.div variants={item} className="mt-4 space-y-2 sm:mt-6 sm:space-y-3">
           {birthday.intro.lines.map((line, i) => (
             <p
               key={line}
               className={
-                i === 0
-                  ? "mx-auto max-w-[27rem] font-display text-[clamp(0.95rem,3.5vw,1.3rem)] font-normal leading-[1.72] text-cream/78 text-pretty"
-                  : "mx-auto max-w-[24rem] font-display text-[clamp(0.88rem,3.1vw,1.1rem)] font-normal italic leading-[1.65] text-cream/60 text-pretty"
+                i === birthday.intro.lines.length - 1
+                  ? "mx-auto max-w-[24rem] font-display text-[clamp(0.9rem,3.2vw,1.12rem)] font-normal italic leading-[1.65] text-cream/65 text-pretty"
+                  : "mx-auto max-w-[26rem] font-display text-[clamp(0.9rem,3.3vw,1.16rem)] font-normal leading-[1.7] text-cream/78 text-pretty"
               }
             >
-              {line}
+              <HeartText text={line} />
             </p>
           ))}
         </motion.div>

@@ -43,11 +43,12 @@ export const birthday = {
 
   /* ── Bagian 1 · Intro ────────────────────────────────────── */
   intro: {
-    eyebrow: "Untuk ulang tahunmu",
-    greeting: "Hei, Allyra.",
+    eyebrow: "Sebuah Kejutan Kecil ♡",
+    greeting: "Untuk {name} Ku Tersayang.",
     lines: [
-      "Sebuah tempat yang aku siapkan dengan penuh cinta, berisi kenangan, harapan, dan hal-hal kecil yang ingin aku persembahkan untukmu.",
-      "Karena seseorang seistimewa dirimu pantas mendapatkan sesuatu yang istimewa.",
+      "Aku menyiapkan sedikit kejutan, khusus untuk seseorang yang begitu istimewa bagiku.",
+      "Semoga setiap hal kecil di dalamnya bisa membuatmu tersenyum.",
+      "Dengan sepenuh hati, untukmu. ♡",
     ],
     cta: "Buka Kejutannya",
     hint: "lebih seru dengan suara menyala",
