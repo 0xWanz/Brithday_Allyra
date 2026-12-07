@@ -35,7 +35,7 @@ export const birthday = {
 
   /* ── SEO / judul tab browser ─────────────────────────────── */
   seo: {
-    title: "Semesta Kecil untuk Allyra",
+    title: "Sebuah Kejutan Kecil Untuk Sayangku ♡",
     description:
       "Sebuah semesta kecil, dibuat khusus untukmu. Selamat ulang tahun, Sayang. ❤️",
     url: "https://allyra-birthday.vercel.app",
