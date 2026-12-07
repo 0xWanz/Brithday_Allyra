@@ -20,7 +20,8 @@ npm run build
 npm run start -- -H 0.0.0.0 -p 3000
 ```
 
-> Di VPS ini sudah dijalankan di `http://100.109.96.104:3000` (IP Tailscale).
+> Live di Vercel: **https://allyra-birthday.vercel.app**
+> Live di VPS: `http://100.109.96.104:3000` (IP Tailscale)
 
 ---
 
@@ -52,8 +53,8 @@ Contoh mengubah tanggal:
 birthdayDate: "2002-12-17", // ganti ke tanggal asli Allyra
 ```
 
-> ⚠️ `seo.url` masih placeholder (`https://allyra-birthday.vercel.app`).
-> Setelah deploy, ganti dengan domain Vercel kamu supaya preview WhatsApp/IG benar.
+> ✅ `seo.url` sudah menunjuk ke domain produksi: `https://allyra-birthday.vercel.app`.
+> Kalau nanti pakai domain sendiri, ganti nilai ini supaya preview WhatsApp/IG ikut benar.
 
 ---
 
@@ -149,7 +150,8 @@ allyra-birthday/
 ├── public/
 │   ├── photos/            # 6 foto (photo-1…6.jpg)
 │   ├── music/             # our-song.mp3
-│   ├── icons/heart.svg    # favicon
+│   ├── icon.png           # app icon 512×512
+│   ├── icons/heart.svg    # favicon alternatif
 │   ├── og.jpg             # gambar preview sosmed 1200×630
 │   └── noise.png          # tekstur grain
 ├── scripts/
@@ -158,6 +160,7 @@ allyra-birthday/
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx     # metadata, font, viewport
+│   │   ├── favicon.ico
 │   │   ├── page.tsx       # orkestrasi intro → section
 │   │   ├── globals.css
 │   │   └── fonts/
@@ -169,6 +172,7 @@ allyra-birthday/
 │   │   ├── LoveLetter.tsx
 │   │   ├── Reasons.tsx
 │   │   ├── FinalSurprise.tsx
+│   │   ├── BalloonFlight.tsx
 │   │   ├── MusicPlayer.tsx
 │   │   ├── ParticleBackground.tsx
 │   │   ├── AmbientBackground.tsx

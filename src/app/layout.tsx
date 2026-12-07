@@ -64,7 +64,7 @@ export const metadata: Metadata = {
         alt: birthday.seo.title,
       },
     ],
-    locale: "en_US",
+    locale: "id_ID",
     type: "website",
   },
   twitter: {
@@ -74,8 +74,11 @@ export const metadata: Metadata = {
     images: ["/og.jpg"],
   },
   icons: {
-    icon: [{ url: "/icons/heart.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/icons/heart.svg" }],
+    icon: [
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+      { url: "/icons/heart.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/icon.png", sizes: "512x512" }],
   },
   robots: { index: false, follow: false },
 };
