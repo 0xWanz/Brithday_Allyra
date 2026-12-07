@@ -231,7 +231,7 @@ export const birthday = {
     letterMeta: "DARI HATIKU, UNTUKMU",
     openFinal: "Buka kejutan terakhir",
     playAgain: "ulangi",
-    footerLine: "semesta kecil, dibuat untuk",
+    footerLine: "dibuat untuk sayangku",
     footerLink: "kembali ke awal",
     ageSuffix: "tahun",
   },
