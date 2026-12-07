@@ -22,7 +22,7 @@ export type Reason = {
 
 export const birthday = {
   /* ── Untuk siapa website ini ─────────────────────────────── */
-  name: "Allyra",
+  name: "Allyra♡",
   nickname: "Sayang",
 
   /**
@@ -46,17 +46,17 @@ export const birthday = {
     eyebrow: "Sebuah Kejutan Kecil ♡",
     greeting: "Untuk {name} Ku Tersayang.",
     lines: [
-      "Semoga setiap hal kecil di dalamnya bisa membuatmu tersenyum.",
-      "Dengan sepenuh hati, untukmu. ♡",
+      "Semoga setiap hal kecil di dalamnya bisa membuat kamu tersenyum.",
+      "Dengan kasih sayang, untuk kamu. ♡",
     ],
     cta: "Buka Kejutannya",
     hint: "lebih seru dengan suara menyala",
   },
 
   /* ── Bagian 2 · Hero ─────────────────────────────────────── */
-  heroTitle: "Selamat Ulang Tahun",
+  heroTitle: "Selamat Ulang Tahun Sayangku",
   heroSubtitle:
-    "Hari ini, dunia ikut merayakan jiwa indah yang membuat duniaku lebih terang.",
+    "Hari ini adalah hari kelahiranmu, hari di mana seseorang yang begitu istimewa hadir ke dunia.",
   heroCta: "Mulai",
   scrollLabel: "geser untuk lanjut",
 
@@ -72,41 +72,41 @@ export const birthday = {
 
   /* ── Bagian 4 · Kenangan ─────────────────────────────────── */
   gallery: {
-    eyebrow: "Kenangan kecil kita",
-    title: "Momen yang Kujaga",
+    eyebrow: "Untuk Kamu Sayangku",
+    title: "Tetaplah menjadi dirimu yang indah.",
     subtitle:
-      "Beberapa momen yang lebih sering kuputar di kepalaku daripada yang kuakui.",
+      "Aku berharap bisa terus menemanimu, merayakan banyak ulang tahun berikutnya, dan menciptakan lebih banyak cerita bersama.",
     hint: "ketuk kenangan untuk membukanya",
     photos: [
       {
         src: "/photos/photo-1.jpg",
-        caption: "Pertama kali dunia terasa lebih lembut.",
-        date: "Awalnya",
+        caption: "Jangan pernah kehilangan senyum indahmu, Sayang.",
+        date: "Senyum favoritku",
       },
       {
         src: "/photos/photo-2.jpg",
-        caption: "Tawa yang akan kukenali di mana pun.",
-        date: "Selasa biasa",
+        caption: "Semoga setiap langkahmu selalu dipenuhi kebahagiaan",
+        date: "Hari yang indah",
       },
       {
         src: "/photos/photo-3.jpg",
-        caption: "Waktu emas, dan kamu yang lebih bersinar.",
-        date: "Musim panas",
+        caption: "Semoga setiap langkahmu selalu membawa kebahagiaan.",
+        date: "Tentang kita",
       },
       {
         src: "/photos/photo-4.jpg",
-        caption: "Obrolan malam yang tak pernah terasa cukup.",
-        date: "02.00",
+        caption: "Betapa beruntungnya aku bisa mengenal dan memilikimu.",
+        date: "Tentang kita",
       },
       {
         src: "/photos/photo-5.jpg",
-        caption: "Petualangan kecil, kenangan besar.",
-        date: "Tempat baru",
+        caption: "Di mataku, kamu selalu menjadi seseorang yang istimewa.",
+        date: "My favorite person",
       },
       {
         src: "/photos/photo-6.jpg",
-        caption: "Tempat favoritku adalah di sebelahmu.",
-        date: "Selalu",
+        caption: "Semoga semua doa baikmu menemukan jalannya.",
+        date: "A little wish",
       },
     ] satisfies Photo[],
   },
