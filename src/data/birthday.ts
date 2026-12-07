@@ -188,8 +188,8 @@ export const birthday = {
 
   /* ── Musik ───────────────────────────────────────────────── */
   music: {
-    file: "/music/our-song.mp3",
-    title: "Lagu Kita",
+    file: "/music/honeybee.mp3",
+    title: "Honeybee",
     artist: "untukmu, selalu",
   },
 
