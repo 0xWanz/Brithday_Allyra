@@ -76,7 +76,7 @@ export const birthday = {
     title: "Tetaplah menjadi dirimu yang indah.",
     subtitle:
       "Aku berharap bisa terus menemanimu, merayakan banyak ulang tahun berikutnya, dan menciptakan lebih banyak cerita bersama.",
-    hint: "ketuk kenangan untuk membukanya",
+    hint: "ketuk untuk membukanya",
     photos: [
       {
         src: "/photos/photo-1.jpg",
@@ -113,18 +113,24 @@ export const birthday = {
 
   /* ── Bagian 5 · Surat cinta ──────────────────────────────── */
   letter: {
-    eyebrow: "Disegel dengan cinta",
-    title: "Surat dari Hatiku",
+    eyebrow: "Dibuat dengan cinta ❤️",
+    title: "Surat dari aku",
     hint: "ketuk amplopnya",
     /** Setiap string adalah satu paragraf. Bebas menambah/mengurangi. */
     paragraphs: [
-      "Selamat ulang tahun, Sayang.",
-      "Aku tidak tahu bagaimana menjelaskan betapa beruntungnya aku punya kamu dalam hidupku. Entah bagaimana, kamu mengubah hari-hari biasa menjadi hari yang paling aku tunggu.",
-      "Setiap momen kecil bersamamu menjadi kenangan yang ingin kusimpan selamanya — yang tenang, yang ramai, bahkan yang tidak terjadi apa-apa sama sekali.",
-      "Semoga babak baru ini membawamu kebahagiaan, kesempatan-kesempatan indah, dan alasan untuk tersenyum yang tidak ada habisnya. Kamu layak mendapatkan semua hal indah di semesta ini.",
-      "Selamat ulang tahun, cintaku. ❤️",
+      "Untuk Sayangku, Allyra. ❤️",
+      "Hari ini adalah hari kelahiranmu, hari ketika seseorang yang begitu istimewa hadir ke dunia. Aku bersyukur karena dari sekian banyak kemungkinan, semesta mempertemukan aku denganmu.",
+      "Terima kasih sudah hadir dalam hidupku. Terima kasih untuk setiap senyum, tawa, cerita, bahkan cemberut kecilmu yang selalu punya cara tersendiri untuk membuatku gemas.",
+      "Aku mungkin belum bisa memberikan segala sesuatu yang kamu inginkan, tetapi aku berharap bisa selalu memberikan rasa nyaman, ketulusan, dan kasih sayang yang tidak pernah berkurang.",
+      "Di usia barumu ini, aku berdoa semoga semua hal baik selalu menemukan jalan menuju hidupmu. Semoga impianmu satu per satu terwujud, langkahmu selalu dimudahkan, dan hatimu tidak pernah kekurangan alasan untuk bahagia.",
+      "Jika suatu hari nanti dunia terasa melelahkan, semoga kamu selalu ingat bahwa ada aku yang ingin menjadi tempatmu pulang, tempatmu bercerita, dan seseorang yang akan selalu mendukungmu.",
+      "Aku tidak tahu berapa banyak ulang tahun yang akan kita rayakan bersama, tetapi aku berharap bisa berada di sisimu untuk merayakan lebih banyak hari istimewa seperti ini.",
+      "Selamat bertambah usia, Sayang.",
+      "Tetaplah menjadi Allyra yang ceria, manis, dan menggemaskan. Jangan pernah berubah menjadi seseorang yang bukan dirimu.",
+      "I love you, more than words can say. ❤️",
+      "With all my love.",
     ],
-    closing: "Selalu untukmu,",
+    closing: "Untukmu,",
   },
 
   /* ── Bagian 6 · Alasan ───────────────────────────────────── */
@@ -138,52 +144,52 @@ export const birthday = {
       icon: "smile",
       title: "Senyummu",
       description:
-        "Senyummu punya cara yang tidak adil untuk memperbaiki hari buruk, bahkan sebelum aku selesai menjelaskannya.",
+        "Ada sesuatu dari senyummu yang selalu berhasil membuat hariku lebih indah. Bahkan di hari terburukku, senyummu selalu menjadi alasanku untuk kembali bahagia.",
     },
     {
       icon: "heart",
       title: "Hatimu yang Indah",
       description:
-        "Kamu peduli dengan sangat dalam dan sangat diam-diam, pada orang-orang yang bahkan tidak menyadarinya. Aku menyadarinya.",
+        "Aku jatuh hati bukan hanya pada siapa dirimu, tetapi juga pada ketulusan dan kelembutan hatimu. Ada begitu banyak hal indah darimu yang mungkin tak kamu sadari, tetapi selalu aku syukuri.",
     },
     {
       icon: "laugh",
       title: "Tawamu",
       description:
-        "Suara favoritku di dunia ini, dan aku akan dengan senang hati menghabiskan seumur hidup untuk mengusahakannya.",
+        "Aku suka mendengar tawamu, melihat matamu berbinar, dan menyaksikan kebahagiaanmu. Jika boleh memilih, aku ingin menjadi salah satu alasan di balik tawa itu selamanya.",
     },
     {
       icon: "kindness",
       title: "Kebaikanmu",
       description:
-        "Kamu membuat orang merasa aman hanya dengan berada di ruangan yang sama. Itu sihir yang langka.",
+        "Cara kamu memperlakukan orang lain, perhatian kecilmu, dan ketulusanmu membuatku semakin yakin bahwa aku telah mengenal seseorang yang begitu istimewa.",
     },
     {
       icon: "sparkle",
       title: "Hal-Hal Kecilmu",
       description:
-        "Cara kamu bersemangat soal hal-hal sepele. Cara kamu mengingat. Cara kamu menjadi dirimu.",
+        "Mulai dari caramu bercerita, kebiasaan kecilmu, hingga saat kamu cemberut tanpa alasan. Entah bagaimana, hal-hal sederhana darimu selalu berhasil membuatku jatuh cinta lagi.",
     },
     {
       icon: "you",
-      title: "Dirimu Saja",
+      title: "Dirimu, Allyra",
       description:
-        "Tidak perlu alasan. Kalau harus kusebutkan semuanya, aku akan kehabisan kata sebelum kehabisan kamu.",
+        "Aku tidak mencintaimu karena kamu sempurna. Aku mencintaimu karena kamu adalah kamu. Dengan segala kelebihan, kekurangan, dan hal-hal kecil yang membuatmu berbeda dari siapa pun.",
     },
   ] satisfies Reason[],
 
   /* ── Bagian 7 · Kejutan terakhir ─────────────────────────── */
   final: {
-    eyebrow: "Satu hal lagi",
-    title: "Satu Kejutan Kecil Lagi…",
+    eyebrow: "Dari hati yang paling dalam",
+    title: "Sebuah Janji Kecil Untukmu…",
     hint: "ketuk hatinya",
-    headline: "Di Semesta Mana Pun, Aku Tetap Memilihmu.",
+    headline: "Jika Harus Mengulang Semuanya, Aku Tetap Memilihmu.",
     lines: [
-      "Selamat Ulang Tahun, Allyra.",
-      "Untuk lebih banyak tawa, lebih banyak petualangan, dan seumur hidup momen-momen kecil bersama.",
+      "Selamat Ulang Tahun, Allyra, Sayangku.",
+      "Semoga kita masih punya banyak waktu untuk tertawa bersama, melewati hari-hari sederhana, menciptakan kenangan baru, dan merayakan lebih banyak ulang tahun bersama.",
     ],
-    signature: "Selalu mendukungmu, Sayang.",
-    footer: "Dibuat dengan cinta yang berlebihan.",
+    signature: "Dengan seluruh cinta, untukmu selamanya.",
+    footer: "Satu hati, satu cerita, dan kamu yang selalu aku pilih.",
   },
 
   /* ── Musik ───────────────────────────────────────────────── */
