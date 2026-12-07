@@ -14,10 +14,12 @@ import PhotoGallery from "@/components/PhotoGallery";
 import LoveLetter from "@/components/LoveLetter";
 import Reasons from "@/components/Reasons";
 import FinalSurprise from "@/components/FinalSurprise";
+import BalloonFlight from "@/components/BalloonFlight";
 
 export default function Page() {
   const [entered, setEntered] = useState(false);
   const [showIntro, setShowIntro] = useState(true);
+  const [balloons, setBalloons] = useState(false);
 
   // Keep the page still while the intro overlay is on screen.
   useEffect(() => {
@@ -25,9 +27,17 @@ export default function Page() {
     return () => document.body.classList.remove("is-locked");
   }, [showIntro]);
 
+  // Balloons fly once, then unmount so nothing keeps animating in the background.
+  useEffect(() => {
+    if (!balloons) return;
+    const t = window.setTimeout(() => setBalloons(false), 14000);
+    return () => window.clearTimeout(t);
+  }, [balloons]);
+
   const enter = () => {
     setEntered(true);
     setShowIntro(false);
+    setBalloons(true);
     window.scrollTo({ top: 0, behavior: "auto" });
   };
 
@@ -45,6 +55,8 @@ export default function Page() {
       </a>
 
       <AnimatePresence>{showIntro && <Intro onEnter={enter} />}</AnimatePresence>
+
+      <BalloonFlight run={balloons} />
 
       <Navigation visible={entered} />
       <MusicPlayer enabled={entered} />
