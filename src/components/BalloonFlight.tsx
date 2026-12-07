@@ -13,6 +13,7 @@ type Balloon = {
   colors: [string, string, string]; // body gradient
   depth: 0 | 1 | 2; // 0 = far/blurred, 2 = close
   shape: "balloon" | "heart";
+  letter?: string;
 };
 
 const PALETTES: [string, string, string][] = [
@@ -37,24 +38,26 @@ export default function BalloonFlight({ run }: { run: boolean }) {
     // Kept mostly to the outer thirds so the hero copy stays readable,
     // with a couple of small blurred ones drifting through the middle for depth.
     const spec: Array<[number, number, number, number, number, number, 0 | 1 | 2]> = [
-      [3, 96, 0.1, 11.5, 24, -6, 0],
-      [10, 72, 1.1, 9.8, -18, 5, 1],
-      [17, 122, 0.4, 12.4, 30, 4, 2],
-      [24, 60, 1.9, 8.9, -14, -5, 0],
-      [31, 90, 0.8, 10.6, 22, 6, 1],
-      [38, 62, 2.2, 9.4, -16, -4, 0],
-      [45, 48, 3.0, 8.6, 12, 5, 0],
-      [55, 50, 3.4, 8.8, -12, -5, 0],
-      [62, 74, 1.4, 10.2, 18, 4, 1],
-      [69, 106, 0.6, 11.6, -26, -5, 2],
-      [76, 62, 2.6, 9.1, 14, 5, 0],
-      [84, 94, 1.7, 10.9, -22, -6, 2],
-      [92, 68, 0.9, 9.6, 16, 4, 1],
-      [97, 48, 2.8, 8.4, -10, 6, 0],
-      [14, 80, 2.4, 10.4, 20, -4, 1],
-      [88, 118, 1.3, 12.0, -28, 3, 2],
+      [6, 96, 0.1, 13.2, 36, -6, 0],
+      [10, 72, 0.9, 12.8, -26, 5, 1],
+      [17, 122, 0.3, 14.6, 42, 4, 2],
+      [24, 60, 1.6, 12.4, -22, -5, 0],
+      [31, 90, 0.6, 13.8, 32, 6, 1],
+      [38, 62, 2.0, 12.6, -24, -4, 0],
+      [45, 48, 3.2, 12.2, 18, 5, 0],
+      [55, 50, 3.8, 12.4, -18, -5, 0],
+      [62, 74, 1.2, 13.5, 26, 4, 1],
+      [69, 106, 0.5, 14.4, -36, -5, 2],
+      [76, 62, 2.4, 12.6, 22, 5, 0],
+      [84, 94, 1.5, 14.2, -32, -6, 2],
+      [92, 68, 0.8, 13.0, 24, 4, 1],
+      [94, 48, 2.8, 12.2, -16, 6, 0],
+      [14, 80, 2.2, 13.8, 28, -4, 1],
+      [88, 118, 1.1, 14.6, -38, 3, 2],
     ];
     const hearts = new Set([2, 8, 13]);
+    // one letter per balloon, spread left-to-right so the sky reads A-L-L-Y-R-A
+    const letters: Record<number, string> = { 1: "A", 3: "L", 5: "L", 9: "Y", 11: "R", 12: "A" };
     return spec.map(([left, size, delay, duration, drift, tilt, depth], i) => ({
       left,
       size,
@@ -65,6 +68,7 @@ export default function BalloonFlight({ run }: { run: boolean }) {
       depth,
       colors: PALETTES[i % PALETTES.length],
       shape: hearts.has(i) ? "heart" : "balloon",
+      letter: letters[i],
     }));
   }, []);
 
@@ -78,10 +82,11 @@ export default function BalloonFlight({ run }: { run: boolean }) {
       {balloons.map((b, i) => (
         <motion.div
           key={i}
-          className={`absolute bottom-[-26vh] will-change-transform ${i > 11 ? "hidden sm:block" : ""}`}
+          className={`absolute bottom-[-26vh] will-change-transform ${!b.letter && i > 11 ? "hidden sm:block" : ""}`}
           style={{
-            left: `${b.left}%`,
+            left: `clamp(${b.size / 2 + 6}px, ${b.left}%, calc(100% - ${b.size / 2 + 6}px))`,
             width: b.size,
+            marginLeft: -b.size / 2,
             filter:
               b.depth === 0
                 ? "blur(2.4px)"
@@ -114,7 +119,7 @@ export default function BalloonFlight({ run }: { run: boolean }) {
             style={{ opacity: b.depth === 0 ? 0.9 : 1 }}
             className="relative"
           >
-            <BalloonArt colors={b.colors} shape={b.shape} />
+            <BalloonArt colors={b.colors} shape={b.shape} letter={b.letter} />
           </motion.div>
         </motion.div>
       ))}
@@ -131,9 +136,11 @@ const HEART_PATH =
 function BalloonArt({
   colors,
   shape = "balloon",
+  letter,
 }: {
   colors: [string, string, string];
   shape?: "balloon" | "heart";
+  letter?: string;
 }) {
   const id = useId().replace(/:/g, "");
   const body = shape === "heart" ? HEART_PATH : BALLOON_PATH;
@@ -169,6 +176,25 @@ function BalloonArt({
       <path d={body} fill={`url(#sh-${id})`} />
       {/* glossy highlight */}
       <ellipse cx="23" cy="18" rx="7.5" ry="10" fill="#FFFFFF" opacity="0.35" transform="rotate(-22 23 18)" />
+
+      {letter ? (
+        <text
+          x="32"
+          y={shape === "heart" ? 35 : 34}
+          textAnchor="middle"
+          dominantBaseline="middle"
+          fontSize={shape === "heart" ? 21 : 24}
+          fontWeight="600"
+          fill="#3A0F25"
+          fillOpacity="0.82"
+          stroke="#FFF7FB"
+          strokeOpacity="0.45"
+          strokeWidth="0.7"
+          style={{ fontFamily: "var(--font-playfair), Georgia, serif", paintOrder: "stroke" }}
+        >
+          {letter}
+        </text>
+      ) : null}
 
       <g transform={shape === "heart" ? "translate(0 3.6)" : undefined}>
         {/* knot */}

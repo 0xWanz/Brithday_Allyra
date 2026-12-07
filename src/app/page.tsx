@@ -30,7 +30,7 @@ export default function Page() {
   // Balloons fly once, then unmount so nothing keeps animating in the background.
   useEffect(() => {
     if (!balloons) return;
-    const t = window.setTimeout(() => setBalloons(false), 14000);
+    const t = window.setTimeout(() => setBalloons(false), 24000);
     return () => window.clearTimeout(t);
   }, [balloons]);
 
